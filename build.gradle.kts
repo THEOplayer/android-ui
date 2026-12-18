@@ -12,6 +12,11 @@ buildscript {
         mavenCentral()
     }
     dependencies {
+        // The R8 bundled with AGP crashes with a NullPointerException when shrinking is disabled,
+        // which THEOplayer 7.6.0's consumer rules (-dontshrink) do for the minPlayer flavor.
+        // Fixed in R8 9.1.43: https://issuetracker.google.com/issues/524775142
+        // Remove once AGP bundles a fixed R8.
+        classpath("com.android.tools:r8:9.1.43")
         classpath(libs.gradle.plugin)
         classpath(libs.kotlin.gradle.plugin)
     }
