@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.androidx.baselineprofile)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.ktfmt)
 }
@@ -62,6 +63,12 @@ android {
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 }
 
+baselineProfile {
+    // Regeneration requires a connected device and is deliberately opt-in.
+    automaticGenerationDuringBuild = false
+    variants { create("latestPlayerRelease") { from(project(":benchmark")) } }
+}
+
 androidComponents {
     // TODO Re-enable once android-ui-tv is published to Maven
     beforeVariants(selector().withBuildType("maven")) { variantBuilder ->
@@ -96,6 +103,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.iconsExtended)
     implementation(libs.androidx.mediarouter)
+    implementation(libs.androidx.profileinstaller)
     implementation(libs.playServices.castFramework)
     testImplementation(libs.junit4)
     androidTestImplementation(libs.androidx.junit)
