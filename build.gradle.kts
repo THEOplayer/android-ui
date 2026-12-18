@@ -12,6 +12,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
+        // https://issuetracker.google.com/issues/524775142; remove once AGP bundles a fixed R8.
+        classpath("com.android.tools:r8:9.1.43")
         classpath(libs.gradle.plugin)
         classpath(libs.kotlin.gradle.plugin)
     }
