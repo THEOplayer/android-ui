@@ -3,6 +3,13 @@
 Profile generation and Macrobenchmark are opt-in local tasks. CI builds package
 the profile if one is present, without connecting to a device or regenerating it.
 
+All use of the THEOplayer SDK requires a valid license, including every
+Macrobenchmark and Baseline Profile journey. Before running either, configure
+the demo with a license that covers its app ID and the stream domains used by
+the journeys. In a local scratch worktree, pass the license to
+`THEOplayerConfig.Builder().license(...)` in `MainActivity` and `TvActivity`.
+Do not commit the license.
+
 ## Regenerate the Baseline Profile
 
 Connect an unlocked Android 13+ device or emulator with `adb`, and run:
