@@ -38,7 +38,7 @@ internal class DemoJourney(private val scope: MacrobenchmarkScope, private val t
                 )
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
         )
-        await(By.text(if (tv) TV_HOME else "Demo"))
+        waitForObject(By.text(if (tv) TV_HOME else "Demo"))
     }
 
     fun startVod() {
@@ -46,17 +46,17 @@ internal class DemoJourney(private val scope: MacrobenchmarkScope, private val t
             navigateCarousel()
             check(device.pressDPadCenter())
         } else {
-            await(By.desc("Stream")).click()
-            await(By.text(VOD)).click()
-            await(By.desc("Play")).click()
+            waitForObject(By.desc("Stream")).click()
+            waitForObject(By.text(VOD)).click()
+            waitForObject(By.desc("Play")).click()
         }
         awaitProgress()
     }
 
     fun navigateCarousel() {
-        await(By.text("Bip Bop (HLS)"))
+        waitForObject(By.text("Bip Bop (HLS)"))
         check(device.pressDPadRight())
-        await(By.text(VOD))
+        waitForObject(By.text(VOD))
     }
 
     fun awaitProgress() {
@@ -76,12 +76,12 @@ internal class DemoJourney(private val scope: MacrobenchmarkScope, private val t
 
     fun prepareScrub() {
         showChrome()
-        await(seekBar)
+        waitForObject(seekBar)
     }
 
     fun scrub() {
         if (tv) {
-            await(seekBar.focused(true))
+            waitForObject(seekBar.focused(true))
             device.executeShellCommand("input keyevent --longpress ${KeyEvent.KEYCODE_DPAD_RIGHT}")
         } else {
             val bounds =
@@ -120,33 +120,33 @@ internal class DemoJourney(private val scope: MacrobenchmarkScope, private val t
                 if (device.hasObject(seekBar.focused(true))) check(device.pressDPadDown())
                 repeat(2) { if (!device.hasObject(focusedSettings)) check(device.pressDPadRight()) }
             }
-            await(focusedSettings)
+            waitForObject(focusedSettings)
             check(device.pressDPadCenter())
-            await(By.focused(true).hasDescendant(By.text("Quality")))
+            waitForObject(By.focused(true).hasDescendant(By.text("Quality")))
             check(device.pressDPadDown())
-            await(By.focused(true).hasDescendant(By.text("Playback speed")))
+            waitForObject(By.focused(true).hasDescendant(By.text("Playback speed")))
             check(device.pressDPadCenter())
-            await(By.focused(true).hasDescendant(By.text("Normal")))
+            waitForObject(By.focused(true).hasDescendant(By.text("Normal")))
         } else {
-            await(settings).click()
-            await(By.text("Normal").hasAncestor(By.clickable(true))).click()
+            waitForObject(settings).click()
+            waitForObject(By.text("Normal").hasAncestor(By.clickable(true))).click()
         }
-        await(By.text("1.25x"))
+        waitForObject(By.text("1.25x"))
     }
 
     fun scrollMenu() {
         if (tv) {
             for (rate in listOf("1.25x", "1.5x", "2x")) {
                 check(device.pressDPadDown())
-                await(By.focused(true).hasDescendant(By.text(rate)))
+                waitForObject(By.focused(true).hasDescendant(By.text(rate)))
             }
         } else {
             if (!device.hasObject(By.text("2x"))) {
-                await(By.scrollable(true))
+                waitForObject(By.scrollable(true))
                     .scrollUntil(Direction.DOWN, Until.findObject(By.text("2x")))
             }
-            await(By.text("2x")).click()
-            await(By.text("Playback speed"))
+            waitForObject(By.text("2x")).click()
+            waitForObject(By.text("Playback speed"))
         }
     }
 
@@ -167,7 +167,7 @@ internal class DemoJourney(private val scope: MacrobenchmarkScope, private val t
         }
     }
 
-    private fun await(selector: BySelector): UiObject2 =
+    private fun waitForObject(selector: BySelector): UiObject2 =
         checkNotNull(device.wait(Until.findObject(selector), UI_TIMEOUT)) {
             val playbackError = device.findObject(By.text("An error occurred")) != null
             if (playbackError) "Demo playback failed while waiting for $selector"
