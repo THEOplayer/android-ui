@@ -14,17 +14,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.ExperimentalComposeRuntimeApi
-import androidx.compose.runtime.InternalComposeApi
-import androidx.compose.runtime.RecomposeScope
-import androidx.compose.runtime.currentComposer
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.runtime.tooling.CompositionObserver
-import androidx.compose.runtime.tooling.ObservableComposition
-import androidx.compose.runtime.tooling.setObserver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -83,43 +75,16 @@ import org.robolectric.annotation.Config
 class UIControllerTest {
     @get:Rule val composeRule = createAndroidComposeRule<ComponentActivity>()
 
-    @OptIn(
-        ExperimentalComposeRuntimeApi::class,
-        ExperimentalPlayerStateApi::class,
-        InternalComposeApi::class,
-    )
+    @OptIn(ExperimentalPlayerStateApi::class)
     @Test
     fun scrimFadeDoesNotRecomposeOnEachFrame() {
         val visible = mutableStateOf(true)
         val uiState = mutableStateOf<UIState>(UIState.Controls)
         val controls = ControlsVisibility(visible, animationsActive = false, show = {}, hide = {})
         val scope = UIControllerScopeImpl(theoplayerView = null, providedPlayer = null)
-        var compositions = 0
+        val compositions = CompositionCounter()
         composeRule.setContent {
-            val composition = currentComposer.composition
-            DisposableEffect(composition) {
-                val observer =
-                    composition.setObserver(
-                        object : CompositionObserver {
-                            override fun onBeginComposition(composition: ObservableComposition) {
-                                compositions++
-                            }
-
-                            override fun onEndComposition(composition: ObservableComposition) {}
-
-                            override fun onScopeEnter(scope: RecomposeScope) {}
-
-                            override fun onScopeExit(scope: RecomposeScope) {}
-
-                            override fun onScopeDisposed(scope: RecomposeScope) {}
-
-                            override fun onReadInScope(scope: RecomposeScope, value: Any) {}
-
-                            override fun onScopeInvalidated(scope: RecomposeScope, value: Any?) {}
-                        }
-                    )
-                onDispose { observer?.dispose() }
-            }
+            compositions.Observe()
             UIControllerCore(
                 theoplayerView = null,
                 player = null,
@@ -138,12 +103,12 @@ class UIControllerTest {
         composeRule.runOnIdle { Snapshot.withMutableSnapshot { visible.value = false } }
         repeat(4) { composeRule.mainClock.advanceTimeByFrame() }
         composeRule.onNodeWithTag("scrim-test-controls").assertDoesNotExist()
-        val compositionsAfterHide = composeRule.runOnIdle { compositions }
+        val compositionsAfterHide = composeRule.runOnIdle { compositions.count }
         assertTrue(compositionsAfterHide > 0)
 
         repeat(32) {
             composeRule.mainClock.advanceTimeByFrame()
-            assertEquals(compositionsAfterHide, composeRule.runOnIdle { compositions })
+            assertEquals(compositionsAfterHide, composeRule.runOnIdle { compositions.count })
         }
     }
 
