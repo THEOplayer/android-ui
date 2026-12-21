@@ -10,6 +10,7 @@ import com.theoplayer.android.api.event.ads.AdsEventTypes
 import com.theoplayer.android.api.event.player.PlayerEventTypes
 import com.theoplayer.android.api.player.Player
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
@@ -26,11 +27,11 @@ internal constructor(
 ) {
     /** Whether the button should be shown. Only live and DVR streams have a live point. */
     val visible: Boolean
-        get() = streamType == StreamType.Live || streamType == StreamType.Dvr
+        get() = duration.isInfinite()
 
     /** Whether the player is currently playing at the live point. */
     val isLive: Boolean
-        get() = !paused && ((seekable.lastEnd ?: 0.0) - currentTime) <= liveThreshold
+        get() = visible && !paused && ((seekable.lastEnd ?: 0.0) - currentTime) <= liveThreshold
 
     /** Whether the button can be clicked. Disabled while an ad is playing. */
     val enabled: Boolean
@@ -42,19 +43,17 @@ internal constructor(
     private var seekable by mutableStateOf(TimeRanges.empty())
     private var duration by mutableStateOf(Double.NaN)
 
-    private val streamType: StreamType
-        get() = streamTypeOf(duration, seekable)
-
-    private fun updatePlaybackState() {
-        paused = player?.isPaused ?: true
-    }
-
-    private fun update() {
-        currentTime = player?.currentTime ?: 0.0
-        duration = player?.duration ?: Double.NaN
-        seekable = player?.seekable?.let { TimeRanges.fromTHEOplayer(it) } ?: TimeRanges.empty()
-        updatePlaybackState()
+    private fun update(): Boolean {
+        val mediaDuration = player?.duration ?: Double.NaN
+        val live = mediaDuration.isInfinite()
+        if (live) {
+            currentTime = player?.currentTime ?: 0.0
+            seekable = player?.seekable?.let { TimeRanges.fromTHEOplayer(it) } ?: TimeRanges.empty()
+            paused = player?.isPaused ?: true
+        }
         playingAd = player?.ads?.isPlaying ?: false
+        duration = mediaDuration
+        return live
     }
 
     init {
@@ -63,8 +62,24 @@ internal constructor(
 
     internal suspend fun observe() {
         val player = player ?: return
-        update()
         coroutineScope {
+            var playbackObservation: Job? = null
+
+            fun refresh() {
+                if (update()) {
+                    if (playbackObservation == null) {
+                        playbackObservation =
+                            launch(start = CoroutineStart.UNDISPATCHED) {
+                                observePlayback(player, ::refresh)
+                            }
+                    }
+                } else {
+                    playbackObservation?.cancel()
+                    playbackObservation = null
+                }
+            }
+
+            refresh()
             player.ads?.let { ads ->
                 launch(start = CoroutineStart.UNDISPATCHED) {
                     ads.listen(
@@ -72,26 +87,32 @@ internal constructor(
                         AdsEventTypes.AD_SKIP,
                         AdsEventTypes.AD_BREAK_END,
                     ) {
-                        update()
+                        refresh()
                     }
                 }
             }
             player.listen(
-                PlayerEventTypes.TIMEUPDATE,
-                PlayerEventTypes.PLAY,
-                PlayerEventTypes.PAUSE,
-                PlayerEventTypes.ENDED,
-                PlayerEventTypes.SEEKING,
-                PlayerEventTypes.SEEKED,
                 PlayerEventTypes.READYSTATECHANGE,
                 PlayerEventTypes.DURATIONCHANGE,
                 PlayerEventTypes.SOURCECHANGE,
                 PlayerEventTypes.ERROR,
             ) {
-                update()
+                refresh()
             }
         }
     }
+
+    private suspend fun observePlayback(player: Player, onEvent: () -> Unit): Nothing =
+        player.listen(
+            PlayerEventTypes.TIMEUPDATE,
+            PlayerEventTypes.PLAY,
+            PlayerEventTypes.PAUSE,
+            PlayerEventTypes.ENDED,
+            PlayerEventTypes.SEEKING,
+            PlayerEventTypes.SEEKED,
+        ) {
+            onEvent()
+        }
 
     /** Seeks to the live point and resumes playback, unless the button is disabled. */
     fun onClick() {

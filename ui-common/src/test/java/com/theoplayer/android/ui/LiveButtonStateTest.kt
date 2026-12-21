@@ -11,7 +11,7 @@ import org.junit.Test
 class LiveButtonStateTest {
     @Test
     fun `registers the playback events`() = runTest {
-        val mock = MockPlayer()
+        val mock = MockPlayer(duration = Double.POSITIVE_INFINITY)
         launchObserve { LiveButtonState(mock.player, liveThreshold = 10.0).observe() }
         assertEquals(
             playbackEventTypes + PlayerEventTypes.DURATIONCHANGE,
