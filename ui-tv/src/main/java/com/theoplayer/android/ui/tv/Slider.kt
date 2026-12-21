@@ -461,9 +461,10 @@ private fun SliderLayout(
             measurables
                 .first { it.layoutId == ThumbLayoutId }
                 .measure(Constraints(maxWidth = width, maxHeight = height))
-        val thumbCenterX = thumbSize / 2 + (trackWidth * state.coercedValueAsFraction).roundToInt()
 
         layout(width, height) {
+            val thumbCenterX =
+                thumbSize / 2 + (trackWidth * state.coercedValueAsFraction).roundToInt()
             track.place(
                 x = thumbSize / 2,
                 y = (height - track.height) / 2,

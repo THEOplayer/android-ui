@@ -12,13 +12,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.OnRemeasuredModifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.ui.tv.theme.THEOplayerTvTheme
 import org.junit.Assert.assertEquals
@@ -233,6 +236,36 @@ class SliderTest {
         composeRule.runOnIdle { value.floatValue = 0.75f }
         composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription("slider-value-0.75").assertExists()
+    }
+
+    @Test
+    fun valueChangeMovesThumbWithoutRemeasuringSlider() {
+        val state = SliderState(value = 0.2f)
+        var measurements = 0
+        val countMeasurements =
+            object : OnRemeasuredModifier {
+                override fun onRemeasured(size: IntSize) {
+                    measurements++
+                }
+            }
+        setSlider(countMeasurements) { modifier ->
+            Slider(
+                state = state,
+                onValueChange = {},
+                modifier = modifier,
+                thumb = { Box(Modifier.size(16.dp).testTag("thumb")) },
+            )
+        }
+
+        val thumb = composeRule.onNodeWithTag("thumb")
+        val initialLeft = thumb.getUnclippedBoundsInRoot().left
+        val initialMeasurements = composeRule.runOnIdle { measurements }
+        assertTrue(initialMeasurements > 0)
+
+        composeRule.runOnIdle { state.value = 0.8f }
+
+        assertTrue(thumb.getUnclippedBoundsInRoot().left > initialLeft)
+        composeRule.runOnIdle { assertEquals(initialMeasurements, measurements) }
     }
 
     @Test
