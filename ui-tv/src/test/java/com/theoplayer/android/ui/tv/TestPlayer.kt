@@ -51,7 +51,7 @@ internal class TestPlayer(
     var paused: Boolean = false,
     var ended: Boolean = false,
     var seekableRanges: List<Pair<Double, Double>> = listOf(0.0 to 100.0),
-    private val duration: Double = 100.0,
+    var duration: Double = 100.0,
 ) {
     val eventListeners = PlayerEventListeners()
     private val adEventListeners = PlayerEventListeners()
