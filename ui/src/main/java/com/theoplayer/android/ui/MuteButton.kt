@@ -1,12 +1,10 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.ui.common.R as CommonR
@@ -26,13 +24,13 @@ fun MuteButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     mute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            painterResource(R.drawable.theoplayer_ui_ic_volume_up),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_mute),
         )
     },
     unmute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeOff,
+            painterResource(R.drawable.theoplayer_ui_ic_volume_off),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_unmute),
         )
     },
@@ -64,13 +62,13 @@ fun MuteButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     mute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            painterResource(R.drawable.theoplayer_ui_ic_volume_up),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_mute),
         )
     },
     unmute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeOff,
+            painterResource(R.drawable.theoplayer_ui_ic_volume_off),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_unmute),
         )
     },

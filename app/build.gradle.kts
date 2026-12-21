@@ -101,7 +101,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.ui)
     implementation(libs.androidx.compose.ui.toolingPreview)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.iconsExtended)
     implementation(libs.androidx.mediarouter)
     implementation(libs.androidx.profileinstaller)
     implementation(libs.playServices.castFramework)

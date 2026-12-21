@@ -1,12 +1,10 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Cast
-import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.api.cast.chromecast.PlayerCastState
@@ -30,19 +28,19 @@ fun ChromecastButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     availableIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            painterResource(R.drawable.theoplayer_ui_ic_cast),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_start),
         )
     },
     connectingIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            painterResource(R.drawable.theoplayer_ui_ic_cast),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },
     connectedIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.CastConnected,
+            painterResource(R.drawable.theoplayer_ui_ic_cast_connected),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },
@@ -78,19 +76,19 @@ fun ChromecastButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     availableIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            painterResource(R.drawable.theoplayer_ui_ic_cast),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_start),
         )
     },
     connectingIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            painterResource(R.drawable.theoplayer_ui_ic_cast),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },
     connectedIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.CastConnected,
+            painterResource(R.drawable.theoplayer_ui_ic_cast_connected),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },

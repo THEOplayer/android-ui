@@ -8,10 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -19,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -30,6 +27,7 @@ import androidx.tv.material3.Text
 import com.theoplayer.android.ui.InternalUiApi
 import com.theoplayer.android.ui.MenuContent
 import com.theoplayer.android.ui.MenuScope
+import com.theoplayer.android.ui.common.R as CommonR
 import com.theoplayer.android.ui.tv.theme.THEOplayerTvTheme
 
 /**
@@ -95,7 +93,12 @@ internal fun MenuSubmenuItem(
         headlineContent = headlineContent,
         supportingContent = supportingContent,
         leadingContent = leadingContent,
-        trailingContent = { Icon(Icons.Rounded.ChevronRight, contentDescription = null) },
+        trailingContent = {
+            Icon(
+                painterResource(CommonR.drawable.theoplayer_ui_ic_chevron_right),
+                contentDescription = null,
+            )
+        },
     )
 }
 
@@ -128,7 +131,12 @@ private fun MenuPreview() {
                     onClick = {},
                     colors = menuItemColors(),
                     headlineContent = { Text("English") },
-                    trailingContent = { Icon(Icons.Rounded.Check, contentDescription = null) },
+                    trailingContent = {
+                        Icon(
+                            painterResource(R.drawable.theoplayer_ui_ic_check),
+                            contentDescription = null,
+                        )
+                    },
                 )
                 ListItem(
                     selected = false,
@@ -137,10 +145,16 @@ private fun MenuPreview() {
                     headlineContent = { Text("Subtitles") },
                     supportingContent = { Text("Off") },
                     leadingContent = {
-                        Icon(Icons.Rounded.ClosedCaption, contentDescription = null)
+                        Icon(
+                            painterResource(R.drawable.theoplayer_ui_ic_closed_caption),
+                            contentDescription = null,
+                        )
                     },
                     trailingContent = {
-                        Icon(Icons.Rounded.ChevronRight, contentDescription = null)
+                        Icon(
+                            painterResource(CommonR.drawable.theoplayer_ui_ic_chevron_right),
+                            contentDescription = null,
+                        )
                     },
                 )
             }

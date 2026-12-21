@@ -8,10 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.sharp.SkipNext
-import androidx.compose.material.icons.sharp.Speed
-import androidx.compose.material.icons.sharp.Subtitles
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -39,6 +36,7 @@ import com.theoplayer.android.ui.LanguageMenu
 import com.theoplayer.android.ui.LoadingSpinner
 import com.theoplayer.android.ui.PlaybackRateMenu
 import com.theoplayer.android.ui.UIController
+import com.theoplayer.android.ui.demo.R
 import com.theoplayer.android.ui.demo.nitflex.theme.NitflexTheme
 import com.theoplayer.android.ui.rememberFirstPlayState
 import com.theoplayer.android.ui.rememberFullscreenState
@@ -142,7 +140,7 @@ fun NitflexUI(
                             onClick = { openMenu { PlaybackRateMenu() } },
                         ) {
                             Icon(
-                                Icons.Sharp.Speed,
+                                painterResource(R.drawable.theoplayer_ui_ic_speed_sharp),
                                 tint = Color.White,
                                 contentDescription = null,
                             )
@@ -154,7 +152,7 @@ fun NitflexUI(
                             onClick = { openMenu { LanguageMenu() } },
                         ) {
                             Icon(
-                                Icons.Sharp.Subtitles,
+                                painterResource(R.drawable.theoplayer_ui_ic_subtitles_sharp),
                                 tint = Color.White,
                                 contentDescription = null,
                             )
@@ -166,7 +164,7 @@ fun NitflexUI(
                             onClick = { /* TODO */ },
                         ) {
                             Icon(
-                                Icons.Sharp.SkipNext,
+                                painterResource(R.drawable.theoplayer_ui_ic_skip_next_sharp),
                                 tint = Color.White,
                                 contentDescription = null,
                             )

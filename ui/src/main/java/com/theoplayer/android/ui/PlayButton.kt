@@ -1,8 +1,6 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -43,7 +41,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Replay,
+            painterResource(CommonR.drawable.theoplayer_ui_ic_replay),
             modifier = iconModifier,
             contentDescription = stringResource(id = CommonR.string.theoplayer_ui_btn_replay),
         )
@@ -95,7 +93,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Replay,
+            painterResource(CommonR.drawable.theoplayer_ui_ic_replay),
             modifier = iconModifier,
             contentDescription = stringResource(id = CommonR.string.theoplayer_ui_btn_replay),
         )

@@ -4,14 +4,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -47,7 +46,7 @@ fun SeekButton(
     ) {
         Box {
             Icon(
-                Icons.Rounded.Replay,
+                painterResource(CommonR.drawable.theoplayer_ui_ic_replay),
                 modifier =
                     Modifier.size(iconSize)
                         .scale(scaleX = if (seekOffset >= 0) -1f else 1f, scaleY = 1f),

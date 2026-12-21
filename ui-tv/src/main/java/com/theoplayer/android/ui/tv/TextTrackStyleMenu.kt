@@ -10,8 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -19,6 +17,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -133,7 +132,12 @@ private fun <T> MenuScope.TextTrackStyleOptionMenu(
                     leadingContent = option.colorOf(value)?.let { color -> { ColorDot(color) } },
                     trailingContent =
                         if (isActive) {
-                            { Icon(Icons.Rounded.Check, contentDescription = null) }
+                            {
+                                Icon(
+                                    painterResource(R.drawable.theoplayer_ui_ic_check),
+                                    contentDescription = null,
+                                )
+                            }
                         } else {
                             null
                         },

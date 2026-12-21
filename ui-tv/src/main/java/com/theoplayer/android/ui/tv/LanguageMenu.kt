@@ -1,9 +1,5 @@
 package com.theoplayer.android.ui.tv
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Audiotrack
-import androidx.compose.material.icons.rounded.ClosedCaption
-import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
@@ -59,7 +56,12 @@ fun MenuScope.LanguageMenu(
                 headlineContent = {
                     Text(text = stringResource(CommonR.string.theoplayer_ui_menu_audio))
                 },
-                leadingContent = { Icon(Icons.Rounded.Audiotrack, contentDescription = null) },
+                leadingContent = {
+                    Icon(
+                        painterResource(R.drawable.theoplayer_ui_ic_audiotrack),
+                        contentDescription = null,
+                    )
+                },
                 supportingContent = {
                     Text(
                         text =
@@ -75,7 +77,12 @@ fun MenuScope.LanguageMenu(
                 headlineContent = {
                     Text(text = stringResource(CommonR.string.theoplayer_ui_menu_subtitles))
                 },
-                leadingContent = { Icon(Icons.Rounded.ClosedCaption, contentDescription = null) },
+                leadingContent = {
+                    Icon(
+                        painterResource(R.drawable.theoplayer_ui_ic_closed_caption),
+                        contentDescription = null,
+                    )
+                },
                 supportingContent = {
                     Text(
                         text =
@@ -173,7 +180,12 @@ fun MenuScope.SubtitleMenu(state: SubtitleTrackState) {
             headlineContent = {
                 Text(text = stringResource(CommonR.string.theoplayer_ui_menu_text_track_style))
             },
-            leadingContent = { Icon(Icons.Rounded.FormatSize, contentDescription = null) },
+            leadingContent = {
+                Icon(
+                    painterResource(R.drawable.theoplayer_ui_ic_format_size),
+                    contentDescription = null,
+                )
+            },
         )
         SubtitleTrackList(
             state,

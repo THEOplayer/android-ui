@@ -3,10 +3,9 @@ package com.theoplayer.android.ui.tv
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -28,7 +27,7 @@ fun MenuScope.SettingsMenuButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Settings,
+            painterResource(CommonR.drawable.theoplayer_ui_ic_settings),
             contentDescription = stringResource(CommonR.string.theoplayer_ui_menu_settings),
         )
     },

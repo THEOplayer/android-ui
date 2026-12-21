@@ -14,6 +14,7 @@
 * 💅 The player controls scrim now animates without recomposing the controller on every animation frame. ([#156](https://github.com/THEOplayer/android-ui/pull/156))
 * 💅 `CurrentTimeDisplay` on mobile and Android TV no longer refreshes for playback updates that leave the displayed time unchanged. ([#157](https://github.com/THEOplayer/android-ui/pull/157))
 * 💅 `LiveButton` on mobile and Android TV no longer tracks playback position for on-demand video. ([#158](https://github.com/THEOplayer/android-ui/pull/158))
+* 💅 Player icons now use Material Symbols, so they look slightly different. The `material-icons-extended` dependency is removed; apps that use `Icons.*` must now declare it themselves. ([#159](https://github.com/THEOplayer/android-ui/pull/159))
 
 ## [1.15.1] (2026-10-29)
 
