@@ -4,6 +4,9 @@ import android.view.KeyEvent
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
@@ -11,7 +14,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.ExperimentalComposeRuntimeApi
+import androidx.compose.runtime.InternalComposeApi
+import androidx.compose.runtime.RecomposeScope
+import androidx.compose.runtime.currentComposer
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.tooling.CompositionObserver
+import androidx.compose.runtime.tooling.ObservableComposition
+import androidx.compose.runtime.tooling.setObserver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -43,8 +56,14 @@ import com.theoplayer.android.api.player.track.mediatrack.quality.VideoQuality
 import com.theoplayer.android.api.player.track.texttrack.TextTrack
 import com.theoplayer.android.api.player.track.texttrack.TextTrackList
 import com.theoplayer.android.api.timerange.TimeRanges
+import com.theoplayer.android.ui.ControlsVisibility
+import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.InternalUiApi
+import com.theoplayer.android.ui.UIControllerCore
 import com.theoplayer.android.ui.UIControllerScope
+import com.theoplayer.android.ui.UIControllerScopeImpl
+import com.theoplayer.android.ui.UIState
+import com.theoplayer.android.ui.rememberErrorState
 import com.theoplayer.android.ui.tv.theme.THEOplayerTvTheme
 import io.mockk.every
 import io.mockk.mockk
@@ -63,6 +82,70 @@ import org.robolectric.annotation.Config
 @OptIn(ExperimentalTvUiApi::class, InternalUiApi::class)
 class UIControllerTest {
     @get:Rule val composeRule = createAndroidComposeRule<ComponentActivity>()
+
+    @OptIn(
+        ExperimentalComposeRuntimeApi::class,
+        ExperimentalPlayerStateApi::class,
+        InternalComposeApi::class,
+    )
+    @Test
+    fun scrimFadeDoesNotRecomposeOnEachFrame() {
+        val visible = mutableStateOf(true)
+        val uiState = mutableStateOf<UIState>(UIState.Controls)
+        val controls = ControlsVisibility(visible, animationsActive = false, show = {}, hide = {})
+        val scope = UIControllerScopeImpl(theoplayerView = null, providedPlayer = null)
+        var compositions = 0
+        composeRule.setContent {
+            val composition = currentComposer.composition
+            DisposableEffect(composition) {
+                val observer =
+                    composition.setObserver(
+                        object : CompositionObserver {
+                            override fun onBeginComposition(composition: ObservableComposition) {
+                                compositions++
+                            }
+
+                            override fun onEndComposition(composition: ObservableComposition) {}
+
+                            override fun onScopeEnter(scope: RecomposeScope) {}
+
+                            override fun onScopeExit(scope: RecomposeScope) {}
+
+                            override fun onScopeDisposed(scope: RecomposeScope) {}
+
+                            override fun onReadInScope(scope: RecomposeScope, value: Any) {}
+
+                            override fun onScopeInvalidated(scope: RecomposeScope, value: Any?) {}
+                        }
+                    )
+                onDispose { observer?.dispose() }
+            }
+            UIControllerCore(
+                theoplayerView = null,
+                player = null,
+                scope = scope,
+                uiState = uiState,
+                errorState = rememberErrorState(null),
+                controls = controls,
+                color = Color.Red,
+                contentTransform = { EnterTransition.None togetherWith ExitTransition.None },
+                menuContainer = { it() },
+                bottomChrome = { Box(Modifier.size(20.dp).testTag("scrim-test-controls")) },
+            )
+        }
+        composeRule.onNodeWithTag("scrim-test-controls").assertExists()
+        composeRule.mainClock.autoAdvance = false
+        composeRule.runOnIdle { Snapshot.withMutableSnapshot { visible.value = false } }
+        repeat(4) { composeRule.mainClock.advanceTimeByFrame() }
+        composeRule.onNodeWithTag("scrim-test-controls").assertDoesNotExist()
+        val compositionsAfterHide = composeRule.runOnIdle { compositions }
+        assertTrue(compositionsAfterHide > 0)
+
+        repeat(32) {
+            composeRule.mainClock.advanceTimeByFrame()
+            assertEquals(compositionsAfterHide, composeRule.runOnIdle { compositions })
+        }
+    }
 
     @Test
     fun hiddenDpadDownShowsControlsAndConsumesKey() {
