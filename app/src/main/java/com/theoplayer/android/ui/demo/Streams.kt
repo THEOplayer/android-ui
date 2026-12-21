@@ -30,6 +30,19 @@ val streams by lazy {
                     .build(),
         ),
         Stream(
+            title = "Big Buck Bunny (HLS)",
+            description = "HLS · VOD · 360p only",
+            image = R.drawable.stream_big_buck_bunny,
+            source =
+                SourceDescription.Builder(
+                        TypedSource.Builder(
+                                "https://cdn.theoplayer.com/video/big_buck_bunny/stream-1-990000/index.m3u8"
+                            )
+                            .build()
+                    )
+                    .build(),
+        ),
+        Stream(
             title = "Elephant's Dream (HLS)",
             description = "HLS · VOD",
             image = R.drawable.stream_elephants,

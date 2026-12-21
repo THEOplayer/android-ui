@@ -21,6 +21,8 @@ rootProject.name = "THEOplayer Open Video UI for Android"
 
 include(":app")
 
+include(":benchmark")
+
 include(":ui")
 
 include(":ui-common")
