@@ -31,7 +31,7 @@ val streams by lazy {
         ),
         Stream(
             title = "Big Buck Bunny (HLS)",
-            description = "HLS · VOD",
+            description = "HLS · VOD · 360p only",
             image = R.drawable.stream_big_buck_bunny,
             source =
                 SourceDescription.Builder(
