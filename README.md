@@ -22,8 +22,16 @@ THEOplayer Android SDK version 4.x comes with a built-in UI based on [video.js](
 
 ## Installation
 
-1. First, follow the [THEOplayer Android SDK setup instructions](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/android/getting-started/).
 1. Create a new Jetpack Compose app or set up Compose in your existing Android app by following [the Compose quick start guide](https://developer.android.com/jetpack/compose/setup).
+1. Follow the [THEOplayer Android SDK setup instructions](https://optiview.dolby.com/docs/theoplayer/getting-started/sdks/android/getting-started/). The Gradle setup is shown in the steps below. In your app:
+   1. Obtain a valid Android SDK license from the [THEOplayer Developer Portal](https://portal.theoplayer.com/login).
+   1. In `AndroidManifest.xml`, add the following inside your existing `<application>` element and replace `your_license_here` with your license string:
+      ```xml
+      <meta-data
+          android:name="THEOPLAYER_LICENSE"
+          android:value="your_license_here" />
+      ```
+   1. For online playback, add the `android.permission.INTERNET` permission to `AndroidManifest.xml`.
 1. Add the THEOplayer Maven repository to your project-level `settings.gradle` file:
     ```groovy
     dependencyResolutionManagement {
