@@ -2,7 +2,6 @@ package com.theoplayer.android.ui.tv
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.tv.material3.Text
@@ -27,13 +26,12 @@ class CurrentTimeDisplayTest {
     @Test
     fun recomposesOnlyWhenDisplayedTimeChanges() {
         val player = TestPlayer(currentTime = 10.1, seekableRanges = listOf(0.0 to 100.25))
-        var compositions = 0
-        val onComposition: () -> Unit = { compositions++ }
+        val compositions = CompositionCounter()
         composeRule.setContent {
-            TimeTextProbe(rememberPlaybackTimeState(player.player), onComposition)
+            TimeTextProbe(rememberPlaybackTimeState(player.player), compositions)
         }
         composeRule.onNodeWithText("-01:30 / 01:40").assertExists()
-        val initialCompositions = composeRule.runOnIdle { compositions }
+        val initialCompositions = composeRule.runOnIdle { compositions.count }
 
         composeRule.runOnIdle {
             player.currentTime = 10.2
@@ -41,21 +39,21 @@ class CurrentTimeDisplayTest {
             player.dispatch(PlayerEventTypes.TIMEUPDATE, mockk<TimeUpdateEvent>())
         }
         composeRule.onNodeWithText("-01:30 / 01:40").assertExists()
-        composeRule.runOnIdle { assertEquals(initialCompositions, compositions) }
+        composeRule.runOnIdle { assertEquals(initialCompositions, compositions.count) }
 
         composeRule.runOnIdle {
             player.currentTime = 10.5
             player.dispatch(PlayerEventTypes.TIMEUPDATE, mockk<TimeUpdateEvent>())
         }
         composeRule.onNodeWithText("-01:29 / 01:40").assertExists()
-        composeRule.runOnIdle { assertEquals(initialCompositions + 1, compositions) }
+        composeRule.runOnIdle { assertEquals(initialCompositions + 1, compositions.count) }
     }
 
     @Composable
-    private fun TimeTextProbe(state: PlaybackTimeState, onComposition: () -> Unit) {
+    private fun TimeTextProbe(state: PlaybackTimeState, compositions: CompositionCounter) {
         Text(
             text = rememberCurrentTimeDisplayText(state, showRemaining = true, showDuration = true)
         )
-        SideEffect(onComposition)
+        compositions.CountAppliedComposition()
     }
 }

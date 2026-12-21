@@ -4,7 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ExperimentalComposeRuntimeApi
 import androidx.compose.runtime.InternalComposeApi
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.RecomposeScope
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.currentComposer
 import androidx.compose.runtime.tooling.CompositionObserver
 import androidx.compose.runtime.tooling.ObservableComposition
@@ -14,6 +16,13 @@ internal class CompositionCounter {
     var count: Int = 0
         private set
 
+    @Composable
+    @NonRestartableComposable
+    fun CountAppliedComposition() {
+        SideEffect { count++ }
+    }
+
+    /** Counts composition passes, including passes that skip unchanged derived state readers. */
     @OptIn(ExperimentalComposeRuntimeApi::class, InternalComposeApi::class)
     @Composable
     fun Observe() {
