@@ -23,13 +23,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -72,7 +72,7 @@ fun UIControllerCore(
     val seekBarState = rememberSeekBarState(nativePlayer)
     val playerAnimations = LocalPlayerAnimations.current
     val backgroundVisible = uiState.value.isVisible(controls.visible.value)
-    val animatedBackground by
+    val animatedBackground =
         animateColorAsState(
             label = "BackgroundAnimation",
             targetValue = if (backgroundVisible) color else color.copy(alpha = 0f),
@@ -142,7 +142,7 @@ private fun UIControllerContent(
     seekBarState: SeekBarState,
     controls: ControlsVisibility,
     adPlaying: Boolean,
-    background: Color,
+    background: State<Color>,
     chromeBounds: ChromeBounds,
     controlsModifier: Modifier,
     contentTransform: AnimatedContentTransitionScope<UIState>.() -> ContentTransform,
@@ -173,7 +173,7 @@ private fun UIControllerContent(
     ) {
         AnimatedContent(
             label = "ContentAnimation",
-            modifier = Modifier.fillMaxSize().background(background),
+            modifier = Modifier.fillMaxSize().drawBehind { drawRect(background.value) },
             targetState = uiState,
             transitionSpec = contentTransform,
             contentKey = { state ->
