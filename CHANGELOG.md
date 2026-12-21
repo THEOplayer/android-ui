@@ -11,6 +11,8 @@
 
 ## [Unreleased]
 
+* 💅 The player controls scrim now animates without recomposing the controller on every animation frame. ([#156](https://github.com/THEOplayer/android-ui/pull/156))
+
 ## [1.15.1] (2026-10-29)
 
 * 💅 On Android TV, pressing Center or Enter on the `SeekBar` now toggles play or pause, so viewers don't have to move focus to the play button first. Custom UIs can use the new `SeekBarState.togglePlayPause()` for this. ([#148](https://github.com/THEOplayer/android-ui/pull/148))

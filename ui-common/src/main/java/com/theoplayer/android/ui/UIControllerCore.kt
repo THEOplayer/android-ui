@@ -25,11 +25,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -70,23 +72,8 @@ fun UIControllerCore(
     val nativePlayer = theoplayerView?.player
     val adState = rememberAdState(nativePlayer)
     val seekBarState = rememberSeekBarState(nativePlayer)
-    val playerAnimations = LocalPlayerAnimations.current
-    val backgroundVisible = uiState.value.isVisible(controls.visible.value)
-    val animatedBackground by
-        animateColorAsState(
-            label = "BackgroundAnimation",
-            targetValue = if (backgroundVisible) color else color.copy(alpha = 0f),
-            animationSpec =
-                tween(
-                    easing = LinearEasing,
-                    durationMillis =
-                        if (backgroundVisible) {
-                            playerAnimations.controlsEnterDuration.toInt(DurationUnit.MILLISECONDS)
-                        } else {
-                            playerAnimations.controlsExitDuration.toInt(DurationUnit.MILLISECONDS)
-                        },
-                ),
-        )
+    val backgroundVisible by rememberUpdatedState(uiState.value.isVisible(controls.visible.value))
+    val backgroundColor by rememberUpdatedState(color)
 
     val chromeBounds = remember { ChromeBounds() }
     val chromeVisible = uiState.value == UIState.Controls && controls.visible.value
@@ -117,7 +104,8 @@ fun UIControllerCore(
             seekBarState = seekBarState,
             controls = controls,
             adPlaying = adState.playingAd,
-            background = animatedBackground,
+            backgroundVisible = backgroundVisible,
+            backgroundColor = backgroundColor,
             chromeBounds = chromeBounds,
             controlsModifier = controlsModifier,
             contentTransform = contentTransform,
@@ -142,7 +130,8 @@ private fun UIControllerContent(
     seekBarState: SeekBarState,
     controls: ControlsVisibility,
     adPlaying: Boolean,
-    background: Color,
+    backgroundVisible: Boolean,
+    backgroundColor: Color,
     chromeBounds: ChromeBounds,
     controlsModifier: Modifier,
     contentTransform: AnimatedContentTransitionScope<UIState>.() -> ContentTransform,
@@ -153,6 +142,24 @@ private fun UIControllerContent(
     centerChrome: (@Composable UIControllerScope.() -> Unit)?,
     bottomChrome: (@Composable UIControllerScope.() -> Unit)?,
 ) {
+    val playerAnimations = LocalPlayerAnimations.current
+    val animatedBackground by
+        animateColorAsState(
+            label = "BackgroundAnimation",
+            targetValue =
+                if (backgroundVisible) backgroundColor else backgroundColor.copy(alpha = 0f),
+            animationSpec =
+                tween(
+                    easing = LinearEasing,
+                    durationMillis =
+                        if (backgroundVisible) {
+                            playerAnimations.controlsEnterDuration.toInt(DurationUnit.MILLISECONDS)
+                        } else {
+                            playerAnimations.controlsExitDuration.toInt(DurationUnit.MILLISECONDS)
+                        },
+                ),
+        )
+
     // Keep the saved state (scroll positions, focus) of menus that are still on
     // the stack alive while a submenu is open, and forget closed menus.
     val saveableStateHolder = rememberSaveableStateHolder()
@@ -173,7 +180,7 @@ private fun UIControllerContent(
     ) {
         AnimatedContent(
             label = "ContentAnimation",
-            modifier = Modifier.fillMaxSize().background(background),
+            modifier = Modifier.fillMaxSize().drawBehind { drawRect(animatedBackground) },
             targetState = uiState,
             transitionSpec = contentTransform,
             contentKey = { state ->
