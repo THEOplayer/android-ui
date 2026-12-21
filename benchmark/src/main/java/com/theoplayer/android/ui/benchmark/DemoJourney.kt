@@ -84,21 +84,16 @@ internal class DemoJourney(private val scope: MacrobenchmarkScope, private val t
             waitForObject(seekBar.focused(true))
             device.executeShellCommand("input keyevent --longpress ${KeyEvent.KEYCODE_DPAD_RIGHT}")
         } else {
-            val bounds =
-                checkNotNull(
-                    device.wait(
-                        Condition<UiDevice, Rect?> {
-                            try {
-                                it.findObject(seekBar)?.visibleBounds
-                            } catch (_: StaleObjectException) {
-                                null
-                            }
-                        },
-                        UI_TIMEOUT,
-                    )
-                ) {
-                    "Player seek bar did not expose stable bounds"
+            val stableSeekBarBounds =
+                Condition<UiDevice, Rect?> {
+                    try {
+                        it.findObject(seekBar)?.visibleBounds
+                    } catch (_: StaleObjectException) {
+                        null
+                    }
                 }
+            val bounds = device.wait(stableSeekBarBounds, UI_TIMEOUT)
+            checkNotNull(bounds) { "Player seek bar did not expose stable bounds" }
             check(
                 device.swipe(
                     bounds.left + bounds.width() / 20,
