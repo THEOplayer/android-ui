@@ -17,7 +17,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -28,6 +27,7 @@ import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.InternalUiApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.MenuScope
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.TextTrackStyleOption
 import com.theoplayer.android.ui.TextTrackStyleState
 import com.theoplayer.android.ui.common.R as CommonR
@@ -134,7 +134,7 @@ private fun <T> MenuScope.TextTrackStyleOptionMenu(
                         if (isActive) {
                             {
                                 Icon(
-                                    painterResource(R.drawable.theoplayer_ui_ic_check),
+                                    imageVector = PlayerIcons.Check,
                                     contentDescription = null,
                                 )
                             }

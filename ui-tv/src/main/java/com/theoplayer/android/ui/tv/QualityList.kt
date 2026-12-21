@@ -10,13 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
 import androidx.tv.material3.Text
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.VideoQualityState
 import com.theoplayer.android.ui.common.R as CommonR
 import com.theoplayer.android.ui.formatBandwidth
@@ -81,7 +81,7 @@ fun QualityList(
                     if (isActive) {
                         {
                             Icon(
-                                painterResource(R.drawable.theoplayer_ui_ic_check),
+                                imageVector = PlayerIcons.Check,
                                 contentDescription = null,
                             )
                         }
@@ -123,7 +123,7 @@ fun QualityList(
                     if (isActive) {
                         {
                             Icon(
-                                painterResource(R.drawable.theoplayer_ui_ic_check),
+                                imageVector = PlayerIcons.Check,
                                 contentDescription = null,
                             )
                         }

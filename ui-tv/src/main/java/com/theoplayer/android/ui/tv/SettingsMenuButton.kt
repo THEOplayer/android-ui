@@ -5,12 +5,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
 import com.theoplayer.android.ui.MenuScope
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.common.R as CommonR
 
 /**
@@ -27,7 +27,7 @@ fun MenuScope.SettingsMenuButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable () -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_settings),
+            imageVector = PlayerIcons.Settings,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_menu_settings),
         )
     },

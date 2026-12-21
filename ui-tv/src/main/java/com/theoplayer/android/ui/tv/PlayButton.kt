@@ -13,6 +13,7 @@ import androidx.tv.material3.IconButton
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.PlayButtonState
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.common.R
 import com.theoplayer.android.ui.rememberPlayButtonState
 
@@ -50,7 +51,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_replay),
+            imageVector = PlayerIcons.Replay,
             modifier = iconModifier,
             contentDescription = stringResource(R.string.theoplayer_ui_btn_replay),
         )
@@ -103,7 +104,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_replay),
+            imageVector = PlayerIcons.Replay,
             modifier = iconModifier,
             contentDescription = stringResource(R.string.theoplayer_ui_btn_replay),
         )

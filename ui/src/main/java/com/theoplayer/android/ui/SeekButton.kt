@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -46,7 +45,7 @@ fun SeekButton(
     ) {
         Box {
             Icon(
-                painterResource(CommonR.drawable.theoplayer_ui_ic_replay),
+                imageVector = PlayerIcons.Replay,
                 modifier =
                     Modifier.size(iconSize)
                         .scale(scaleX = if (seekOffset >= 0) -1f else 1f, scaleY = 1f),

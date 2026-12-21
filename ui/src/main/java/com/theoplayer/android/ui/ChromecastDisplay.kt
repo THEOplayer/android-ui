@@ -13,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.api.cast.chromecast.PlayerCastState
@@ -93,7 +92,7 @@ fun ChromecastDisplayCompact(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_cast_connected),
+            imageVector = PlayerIcons.CastConnected,
             contentDescription = null,
         )
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
@@ -148,7 +147,7 @@ fun ChromecastDisplayExpanded(
     ) {
         Column {
             Icon(
-                painterResource(R.drawable.theoplayer_ui_ic_cast_connected),
+                imageVector = PlayerIcons.CastConnected,
                 modifier = Modifier.size(48.dp),
                 contentDescription = null,
             )

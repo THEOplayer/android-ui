@@ -15,7 +15,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.ui.common.R as CommonR
@@ -45,7 +44,7 @@ fun LiveButton(
     liveThreshold: Double = 10.0,
     live: @Composable RowScope.() -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_circle),
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonLive,
             contentDescription = null,
@@ -58,7 +57,7 @@ fun LiveButton(
     },
     dvr: @Composable RowScope.() -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_circle),
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonDvr,
             contentDescription = null,
@@ -104,7 +103,7 @@ fun LiveButton(
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     live: @Composable RowScope.() -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_circle),
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonLive,
             contentDescription = null,
@@ -117,7 +116,7 @@ fun LiveButton(
     },
     dvr: @Composable RowScope.() -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_circle),
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonDvr,
             contentDescription = null,

@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -109,7 +108,7 @@ private fun MenuScope.TextTrackStyleItem(
                 textAlign = TextAlign.Center,
             )
             Icon(
-                painterResource(CommonR.drawable.theoplayer_ui_ic_chevron_right),
+                imageVector = PlayerIcons.ChevronRight,
                 contentDescription = null,
             )
         }

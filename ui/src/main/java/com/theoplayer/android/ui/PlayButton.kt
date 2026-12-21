@@ -41,7 +41,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_replay),
+            imageVector = PlayerIcons.Replay,
             modifier = iconModifier,
             contentDescription = stringResource(id = CommonR.string.theoplayer_ui_btn_replay),
         )
@@ -93,7 +93,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            painterResource(CommonR.drawable.theoplayer_ui_ic_replay),
+            imageVector = PlayerIcons.Replay,
             modifier = iconModifier,
             contentDescription = stringResource(id = CommonR.string.theoplayer_ui_btn_replay),
         )

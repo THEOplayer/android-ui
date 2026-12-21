@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
@@ -18,6 +17,7 @@ import com.theoplayer.android.ui.AudioTrackState
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.MenuScope
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.SubtitleTrackState
 import com.theoplayer.android.ui.common.R as CommonR
 import com.theoplayer.android.ui.formatTrackName
@@ -58,7 +58,7 @@ fun MenuScope.LanguageMenu(
                 },
                 leadingContent = {
                     Icon(
-                        painterResource(R.drawable.theoplayer_ui_ic_audiotrack),
+                        imageVector = PlayerIcons.Audiotrack,
                         contentDescription = null,
                     )
                 },
@@ -79,7 +79,7 @@ fun MenuScope.LanguageMenu(
                 },
                 leadingContent = {
                     Icon(
-                        painterResource(R.drawable.theoplayer_ui_ic_closed_caption),
+                        imageVector = PlayerIcons.ClosedCaption,
                         contentDescription = null,
                     )
                 },
@@ -182,7 +182,7 @@ fun MenuScope.SubtitleMenu(state: SubtitleTrackState) {
             },
             leadingContent = {
                 Icon(
-                    painterResource(R.drawable.theoplayer_ui_ic_format_size),
+                    imageVector = PlayerIcons.FormatSize,
                     contentDescription = null,
                 )
             },

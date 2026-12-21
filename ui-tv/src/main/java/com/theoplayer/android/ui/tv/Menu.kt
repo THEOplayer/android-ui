@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -27,7 +26,7 @@ import androidx.tv.material3.Text
 import com.theoplayer.android.ui.InternalUiApi
 import com.theoplayer.android.ui.MenuContent
 import com.theoplayer.android.ui.MenuScope
-import com.theoplayer.android.ui.common.R as CommonR
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.tv.theme.THEOplayerTvTheme
 
 /**
@@ -95,7 +94,7 @@ internal fun MenuSubmenuItem(
         leadingContent = leadingContent,
         trailingContent = {
             Icon(
-                painterResource(CommonR.drawable.theoplayer_ui_ic_chevron_right),
+                imageVector = PlayerIcons.ChevronRight,
                 contentDescription = null,
             )
         },
@@ -133,7 +132,7 @@ private fun MenuPreview() {
                     headlineContent = { Text("English") },
                     trailingContent = {
                         Icon(
-                            painterResource(R.drawable.theoplayer_ui_ic_check),
+                            imageVector = PlayerIcons.Check,
                             contentDescription = null,
                         )
                     },
@@ -146,13 +145,13 @@ private fun MenuPreview() {
                     supportingContent = { Text("Off") },
                     leadingContent = {
                         Icon(
-                            painterResource(R.drawable.theoplayer_ui_ic_closed_caption),
+                            imageVector = PlayerIcons.ClosedCaption,
                             contentDescription = null,
                         )
                     },
                     trailingContent = {
                         Icon(
-                            painterResource(CommonR.drawable.theoplayer_ui_ic_chevron_right),
+                            imageVector = PlayerIcons.ChevronRight,
                             contentDescription = null,
                         )
                     },

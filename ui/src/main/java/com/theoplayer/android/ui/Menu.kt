@@ -11,7 +11,6 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.ui.common.R as CommonR
@@ -34,7 +33,7 @@ fun MenuScope.Menu(
     title: @Composable () -> Unit,
     backIcon: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_arrow_back),
+            imageVector = PlayerIcons.ArrowBack,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_back),
         )
     },
@@ -68,7 +67,7 @@ fun MenuScope.Menu(
     title: @Composable () -> Unit,
     backIcon: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_arrow_back),
+            imageVector = PlayerIcons.ArrowBack,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_back),
         )
     },

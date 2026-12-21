@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.theoplayer.android.api.pip.PiPType
@@ -29,13 +28,13 @@ fun PictureInPictureButton(
     pipType: PiPType = PiPType.ACTIVITY,
     enter: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_picture_in_picture_alt),
+            imageVector = PlayerIcons.PictureInPictureAlt,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_enter),
         )
     },
     exit: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_fullscreen),
+            imageVector = PlayerIcons.Fullscreen,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_exit),
         )
     },
@@ -72,13 +71,13 @@ fun PictureInPictureButton(
     pipType: PiPType = PiPType.ACTIVITY,
     enter: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_picture_in_picture_alt),
+            imageVector = PlayerIcons.PictureInPictureAlt,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_enter),
         )
     },
     exit: @Composable () -> Unit = {
         Icon(
-            painterResource(R.drawable.theoplayer_ui_ic_fullscreen),
+            imageVector = PlayerIcons.Fullscreen,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_exit),
         )
     },
