@@ -1,10 +1,13 @@
 package com.theoplayer.android.ui.demo.tv
 
+import android.graphics.BitmapFactory
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -17,6 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,7 +33,10 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -46,6 +55,8 @@ import com.theoplayer.android.ui.demo.R
 import com.theoplayer.android.ui.demo.Stream
 import com.theoplayer.android.ui.demo.streams
 import com.theoplayer.android.ui.tv.theme.THEOplayerTvTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** The start screen of the Android TV demo: a carousel of streams, and a row to pick the theme. */
 @Composable
@@ -132,12 +143,7 @@ private fun Modifier.keepHorizontalFocusInside(): Modifier =
 @Composable
 private fun StreamSlide(stream: Stream, onPlay: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(stream.image),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
+        SlidePoster(stream.image, Modifier.matchParentSize())
         SlideScrim()
         Column(modifier = Modifier.align(Alignment.BottomStart).padding(32.dp)) {
             SlideText(stream)
@@ -152,6 +158,58 @@ private fun StreamSlide(stream: Stream, onPlay: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun SlidePoster(@DrawableRes image: Int, modifier: Modifier) {
+    val resources = LocalResources.current
+    BoxWithConstraints(modifier) {
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        if (width > 0 && height > 0) {
+            key(resources, image, width, height) {
+                val poster by
+                    produceState<ImageBitmap?>(null) {
+                        value =
+                            withContext(Dispatchers.IO) {
+                                val options =
+                                    BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                                BitmapFactory.decodeResource(resources, image, options)
+                                options.inSampleSize =
+                                    posterSampleSize(
+                                        options.outWidth,
+                                        options.outHeight,
+                                        width,
+                                        height,
+                                    )
+                                options.inJustDecodeBounds = false
+                                BitmapFactory.decodeResource(resources, image, options)
+                                    ?.asImageBitmap()
+                            }
+                    }
+                poster?.let {
+                    Image(
+                        bitmap = it,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
+        }
+    }
+}
+
+internal fun posterSampleSize(
+    sourceWidth: Int,
+    sourceHeight: Int,
+    targetWidth: Int,
+    targetHeight: Int,
+): Int {
+    val maxSampleSize = minOf(sourceWidth / targetWidth, sourceHeight / targetHeight)
+    var sampleSize = 1
+    while (sampleSize <= maxSampleSize / 2) sampleSize *= 2
+    return sampleSize
 }
 
 /** Dark gradients keep the white slide text readable. */
