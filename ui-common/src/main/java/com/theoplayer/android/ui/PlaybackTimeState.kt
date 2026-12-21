@@ -51,9 +51,12 @@ open class PlaybackTimeState internal constructor(internal val player: Player?) 
 
     private fun updateTime() {
         playerTime = player?.currentTime ?: 0.0
-        rawDuration = player?.duration ?: Double.NaN
-        seekable = player?.seekable?.let { TimeRanges.fromTHEOplayer(it) } ?: TimeRanges.empty()
-        duration = seekable.lastEnd ?: rawDuration
+        val mediaDuration = player?.duration ?: Double.NaN
+        val seekableRanges =
+            player?.seekable?.let { TimeRanges.fromTHEOplayer(it) } ?: TimeRanges.empty()
+        rawDuration = mediaDuration
+        seekable = seekableRanges
+        duration = seekableRanges.lastEnd ?: mediaDuration
     }
 
     init {

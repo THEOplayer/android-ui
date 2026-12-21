@@ -3,8 +3,6 @@ package com.theoplayer.android.ui
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.theoplayer.android.ui.common.R as CommonR
 
 /**
  * A text display that shows the player's current time.
@@ -45,37 +43,8 @@ fun CurrentTimeDisplay(
     showRemaining: Boolean = false,
     showDuration: Boolean = false,
 ) {
-    val currentTime = state.currentTime
-    val duration = state.duration
-
-    val time =
-        if (showRemaining) {
-            -(duration - currentTime)
-        } else {
-            currentTime
-        }
-
-    val text =
-        if (showDuration) {
-            stringResource(
-                if (showRemaining) {
-                    CommonR.string.theoplayer_ui_current_time_remaining_with_duration
-                } else {
-                    CommonR.string.theoplayer_ui_current_time_with_duration
-                },
-                formatTime(time, duration, preferNegative = showRemaining),
-                formatTime(duration),
-            )
-        } else {
-            stringResource(
-                if (showRemaining) {
-                    CommonR.string.theoplayer_ui_current_time_remaining
-                } else {
-                    CommonR.string.theoplayer_ui_current_time
-                },
-                formatTime(time, duration, preferNegative = showRemaining),
-            )
-        }
-
-    Text(modifier = modifier, text = text)
+    Text(
+        modifier = modifier,
+        text = rememberCurrentTimeDisplayText(state, showRemaining, showDuration),
+    )
 }
