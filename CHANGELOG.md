@@ -15,7 +15,7 @@
 * 💅 `CurrentTimeDisplay` on mobile and Android TV no longer refreshes for playback updates that leave the displayed time unchanged. ([#157](https://github.com/THEOplayer/android-ui/pull/157))
 * 💅 `LiveButton` on mobile and Android TV no longer tracks playback position for on-demand video. ([#158](https://github.com/THEOplayer/android-ui/pull/158))
 * 💅 Player icons now use Material Symbols, so they look slightly different. The `material-icons-extended` dependency is removed; use the new `PlayerIcons` for the player's own icons, or declare `material-icons-extended` yourself if you use `Icons.*`. ([#159](https://github.com/THEOplayer/android-ui/pull/159))
-* 💅 The Android TV seek bar now moves its thumb without remeasuring the slider as playback progresses.
+* 💅 The Android TV seek bar now moves its thumb without remeasuring the slider as playback progresses. ([#160](https://github.com/THEOplayer/android-ui/pull/160))
 
 ## [1.15.1] (2026-10-29)
 
