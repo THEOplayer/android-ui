@@ -3,9 +3,6 @@ package com.theoplayer.android.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,7 +48,7 @@ fun MenuScope.SettingsMenu(
         title = { Text(text = stringResource(CommonR.string.theoplayer_ui_menu_settings)) },
         backIcon = {
             Icon(
-                Icons.Rounded.Close,
+                imageVector = PlayerIcons.Close,
                 contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_menu_close),
             )
         },
@@ -76,7 +73,7 @@ fun MenuScope.SettingsMenu(
                         textAlign = TextAlign.Center,
                     )
                     Icon(
-                        Icons.Rounded.ChevronRight,
+                        imageVector = PlayerIcons.ChevronRight,
                         contentDescription = null,
                     )
                 }
@@ -96,7 +93,7 @@ fun MenuScope.SettingsMenu(
                         textAlign = TextAlign.Center,
                     )
                     Icon(
-                        Icons.Rounded.ChevronRight,
+                        imageVector = PlayerIcons.ChevronRight,
                         contentDescription = null,
                     )
                 }

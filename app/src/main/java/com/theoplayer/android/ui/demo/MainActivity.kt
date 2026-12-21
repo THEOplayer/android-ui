@@ -14,11 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Brush
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.PictureInPicture
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon as Material3Icon
 import androidx.compose.material3.IconButton
@@ -37,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -200,7 +196,7 @@ fun MainContent(
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                         IconButton(onClick = onEnterPip) {
                             Material3Icon(
-                                Icons.Rounded.PictureInPicture,
+                                painterResource(R.drawable.theoplayer_ui_ic_picture_in_picture),
                                 contentDescription = "Enter picture-in-picture",
                             )
                         }
@@ -211,13 +207,22 @@ fun MainContent(
                             theoplayerView.player.play()
                         }
                     ) {
-                        Material3Icon(Icons.Rounded.Refresh, contentDescription = "Reload")
+                        Material3Icon(
+                            painterResource(R.drawable.theoplayer_ui_ic_refresh),
+                            contentDescription = "Reload",
+                        )
                     }
                     IconButton(onClick = { streamMenuOpen = true }) {
-                        Material3Icon(Icons.Rounded.Movie, contentDescription = "Stream")
+                        Material3Icon(
+                            painterResource(R.drawable.theoplayer_ui_ic_movie),
+                            contentDescription = "Stream",
+                        )
                     }
                     IconButton(onClick = { themeMenuOpen = true }) {
-                        Material3Icon(Icons.Rounded.Brush, contentDescription = "Theme")
+                        Material3Icon(
+                            painterResource(R.drawable.theoplayer_ui_ic_brush),
+                            contentDescription = "Theme",
+                        )
                     }
                 },
             )

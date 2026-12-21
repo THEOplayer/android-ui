@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -94,7 +92,7 @@ fun ChromecastDisplayCompact(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Rounded.CastConnected,
+            imageVector = PlayerIcons.CastConnected,
             contentDescription = null,
         )
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
@@ -149,7 +147,7 @@ fun ChromecastDisplayExpanded(
     ) {
         Column {
             Icon(
-                Icons.Rounded.CastConnected,
+                imageVector = PlayerIcons.CastConnected,
                 modifier = Modifier.size(48.dp),
                 contentDescription = null,
             )

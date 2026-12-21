@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Error
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +21,7 @@ import com.theoplayer.android.ui.InternalUiApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.LocalUIControllerErrorState
 import com.theoplayer.android.ui.Player
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.common.R
 import com.theoplayer.android.ui.rememberErrorState
 
@@ -64,7 +63,7 @@ fun ErrorDisplay(state: ErrorState, modifier: Modifier = Modifier) {
 private fun ErrorDisplayContent(error: THEOplayerException, modifier: Modifier) {
     Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Icon(
-            Icons.Rounded.Error,
+            imageVector = PlayerIcons.Error,
             modifier = Modifier.size(48.dp),
             contentDescription = null,
         )

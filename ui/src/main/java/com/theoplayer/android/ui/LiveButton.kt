@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -46,7 +44,7 @@ fun LiveButton(
     liveThreshold: Double = 10.0,
     live: @Composable RowScope.() -> Unit = {
         Icon(
-            Icons.Rounded.Circle,
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonLive,
             contentDescription = null,
@@ -59,7 +57,7 @@ fun LiveButton(
     },
     dvr: @Composable RowScope.() -> Unit = {
         Icon(
-            Icons.Rounded.Circle,
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonDvr,
             contentDescription = null,
@@ -105,7 +103,7 @@ fun LiveButton(
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     live: @Composable RowScope.() -> Unit = {
         Icon(
-            Icons.Rounded.Circle,
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonLive,
             contentDescription = null,
@@ -118,7 +116,7 @@ fun LiveButton(
     },
     dvr: @Composable RowScope.() -> Unit = {
         Icon(
-            Icons.Rounded.Circle,
+            imageVector = PlayerIcons.Circle,
             modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
             tint = THEOplayerTheme.playerColors.liveButtonDvr,
             contentDescription = null,

@@ -1,8 +1,5 @@
 package com.theoplayer.android.ui.tv
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Icon
@@ -11,6 +8,7 @@ import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.MenuScope
 import com.theoplayer.android.ui.PlaybackRateState
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.VideoQualityState
 import com.theoplayer.android.ui.common.R as CommonR
 import com.theoplayer.android.ui.formatActiveQualityLabel
@@ -56,7 +54,12 @@ fun MenuScope.SettingsMenu(
             headlineContent = {
                 Text(text = stringResource(CommonR.string.theoplayer_ui_menu_quality))
             },
-            leadingContent = { Icon(Icons.Rounded.HighQuality, contentDescription = null) },
+            leadingContent = {
+                Icon(
+                    imageVector = PlayerIcons.HighQuality,
+                    contentDescription = null,
+                )
+            },
             supportingContent = {
                 Text(
                     text =
@@ -72,7 +75,7 @@ fun MenuScope.SettingsMenu(
             headlineContent = {
                 Text(text = stringResource(CommonR.string.theoplayer_ui_menu_playback_rate))
             },
-            leadingContent = { Icon(Icons.Rounded.Speed, contentDescription = null) },
+            leadingContent = { Icon(imageVector = PlayerIcons.Speed, contentDescription = null) },
             supportingContent = { Text(text = formatPlaybackRate(playbackRateState.playbackRate)) },
         )
     }

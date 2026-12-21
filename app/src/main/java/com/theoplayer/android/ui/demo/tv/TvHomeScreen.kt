@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -44,6 +42,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import androidx.tv.material3.rememberCarouselState
+import com.theoplayer.android.ui.demo.R
 import com.theoplayer.android.ui.demo.Stream
 import com.theoplayer.android.ui.demo.streams
 import com.theoplayer.android.ui.tv.theme.THEOplayerTvTheme
@@ -144,7 +143,10 @@ private fun StreamSlide(stream: Stream, onPlay: () -> Unit) {
             SlideText(stream)
             Spacer(Modifier.height(16.dp))
             Button(onClick = onPlay) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = null)
+                Icon(
+                    painterResource(R.drawable.theoplayer_ui_ic_play_arrow),
+                    contentDescription = null,
+                )
                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                 Text(text = "Play")
             }

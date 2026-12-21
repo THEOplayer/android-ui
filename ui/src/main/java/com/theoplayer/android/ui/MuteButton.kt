@@ -1,9 +1,6 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,13 +23,13 @@ fun MuteButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     mute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            imageVector = PlayerIcons.VolumeUp,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_mute),
         )
     },
     unmute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeOff,
+            imageVector = PlayerIcons.VolumeOff,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_unmute),
         )
     },
@@ -64,13 +61,13 @@ fun MuteButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     mute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            imageVector = PlayerIcons.VolumeUp,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_mute),
         )
     },
     unmute: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeOff,
+            imageVector = PlayerIcons.VolumeOff,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_unmute),
         )
     },

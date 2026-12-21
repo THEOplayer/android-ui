@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
@@ -35,7 +33,7 @@ fun MenuScope.Menu(
     title: @Composable () -> Unit,
     backIcon: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.ArrowBack,
+            imageVector = PlayerIcons.ArrowBack,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_back),
         )
     },
@@ -69,7 +67,7 @@ fun MenuScope.Menu(
     title: @Composable () -> Unit,
     backIcon: @Composable () -> Unit = {
         Icon(
-            Icons.AutoMirrored.Rounded.ArrowBack,
+            imageVector = PlayerIcons.ArrowBack,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_back),
         )
     },

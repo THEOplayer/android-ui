@@ -10,13 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.sharp.Pause
-import androidx.compose.material.icons.sharp.PlayArrow
-import androidx.compose.material.icons.sharp.Replay
-import androidx.compose.material.icons.sharp.SkipNext
-import androidx.compose.material.icons.sharp.Speed
-import androidx.compose.material.icons.sharp.Subtitles
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -25,8 +18,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,6 +35,7 @@ import com.theoplayer.android.api.THEOplayerConfig
 import com.theoplayer.android.api.THEOplayerView
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.UIControllerScope
+import com.theoplayer.android.ui.demo.R
 import com.theoplayer.android.ui.rememberFirstPlayState
 import com.theoplayer.android.ui.rememberTHEOplayerView
 import com.theoplayer.android.ui.tv.CurrentTimeDisplay
@@ -130,21 +125,21 @@ private fun NitflexCenterControls(firstPlay: Boolean) {
             modifier = Modifier.focusRequester(playButtonFocusRequester).size(80.dp),
             play = {
                 Icon(
-                    Icons.Sharp.PlayArrow,
+                    painterResource(R.drawable.theoplayer_ui_ic_play_arrow_sharp),
                     contentDescription = "Play",
                     modifier = Modifier.size(56.dp),
                 )
             },
             pause = {
                 Icon(
-                    Icons.Sharp.Pause,
+                    painterResource(R.drawable.theoplayer_ui_ic_pause_sharp),
                     contentDescription = "Pause",
                     modifier = Modifier.size(56.dp),
                 )
             },
             replay = {
                 Icon(
-                    Icons.Sharp.Replay,
+                    painterResource(R.drawable.theoplayer_ui_ic_replay_sharp),
                     contentDescription = "Replay",
                     modifier = Modifier.size(56.dp),
                 )
@@ -178,18 +173,29 @@ private fun UIControllerScope.NitflexBottomControls(onNextEpisode: (() -> Unit)?
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceAround,
         ) {
-            NitflexTextButton(Icons.Sharp.Speed, "Speed") { openMenu { PlaybackRateMenu() } }
-            NitflexTextButton(Icons.Sharp.Subtitles, "Audio and subtitles") {
+            NitflexTextButton(painterResource(R.drawable.theoplayer_ui_ic_speed_sharp), "Speed") {
+                openMenu { PlaybackRateMenu() }
+            }
+            NitflexTextButton(
+                painterResource(R.drawable.theoplayer_ui_ic_subtitles_sharp),
+                "Audio and subtitles",
+            ) {
                 openMenu { LanguageMenu() }
             }
-            onNextEpisode?.let { NitflexTextButton(Icons.Sharp.SkipNext, "Next episode", it) }
+            onNextEpisode?.let {
+                NitflexTextButton(
+                    painterResource(R.drawable.theoplayer_ui_ic_skip_next_sharp),
+                    "Next episode",
+                    it,
+                )
+            }
         }
     }
 }
 
 /** A button with a leading icon and a label. */
 @Composable
-private fun NitflexTextButton(icon: ImageVector, text: String, onClick: () -> Unit) {
+private fun NitflexTextButton(icon: Painter, text: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         colors =

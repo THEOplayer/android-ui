@@ -1,9 +1,6 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,13 +28,13 @@ fun PictureInPictureButton(
     pipType: PiPType = PiPType.ACTIVITY,
     enter: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.PictureInPictureAlt,
+            imageVector = PlayerIcons.PictureInPictureAlt,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_enter),
         )
     },
     exit: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Fullscreen,
+            imageVector = PlayerIcons.Fullscreen,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_exit),
         )
     },
@@ -74,13 +71,13 @@ fun PictureInPictureButton(
     pipType: PiPType = PiPType.ACTIVITY,
     enter: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.PictureInPictureAlt,
+            imageVector = PlayerIcons.PictureInPictureAlt,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_enter),
         )
     },
     exit: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Fullscreen,
+            imageVector = PlayerIcons.Fullscreen,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_pip_exit),
         )
     },

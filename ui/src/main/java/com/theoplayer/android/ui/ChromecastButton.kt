@@ -1,9 +1,6 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Cast
-import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -30,19 +27,19 @@ fun ChromecastButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     availableIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            imageVector = PlayerIcons.Cast,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_start),
         )
     },
     connectingIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            imageVector = PlayerIcons.Cast,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },
     connectedIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.CastConnected,
+            imageVector = PlayerIcons.CastConnected,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },
@@ -78,19 +75,19 @@ fun ChromecastButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     availableIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            imageVector = PlayerIcons.Cast,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_start),
         )
     },
     connectingIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Cast,
+            imageVector = PlayerIcons.Cast,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },
     connectedIcon: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.CastConnected,
+            imageVector = PlayerIcons.CastConnected,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_chromecast_stop),
         )
     },

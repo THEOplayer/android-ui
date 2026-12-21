@@ -7,10 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,7 +54,7 @@ fun MenuScope.LanguageMenu(
         title = { Text(text = stringResource(CommonR.string.theoplayer_ui_menu_language)) },
         backIcon = {
             Icon(
-                Icons.Rounded.Close,
+                imageVector = PlayerIcons.Close,
                 contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_menu_close),
             )
         },
@@ -140,7 +136,7 @@ fun MenuScope.LanguageMenuCompact(
                         textAlign = TextAlign.Center,
                     )
                     Icon(
-                        Icons.Rounded.ChevronRight,
+                        imageVector = PlayerIcons.ChevronRight,
                         contentDescription = null,
                     )
                 }
@@ -164,7 +160,7 @@ fun MenuScope.LanguageMenuCompact(
                         textAlign = TextAlign.Center,
                     )
                     Icon(
-                        Icons.Rounded.ChevronRight,
+                        imageVector = PlayerIcons.ChevronRight,
                         contentDescription = null,
                     )
                 }
@@ -242,7 +238,7 @@ fun MenuScope.LanguageMenuExpanded(
                         onClick = { openMenu { TextTrackStyleMenu() } },
                     ) {
                         Icon(
-                            Icons.Rounded.Settings,
+                            imageVector = PlayerIcons.Settings,
                             contentDescription =
                                 stringResource(CommonR.string.theoplayer_ui_menu_text_track_style),
                         )
@@ -314,7 +310,7 @@ fun MenuScope.SubtitleMenu(state: SubtitleTrackState) {
         actions = {
             IconButton(onClick = { openMenu { TextTrackStyleMenu() } }) {
                 Icon(
-                    Icons.Rounded.Settings,
+                    imageVector = PlayerIcons.Settings,
                     contentDescription =
                         stringResource(CommonR.string.theoplayer_ui_menu_text_track_style),
                 )

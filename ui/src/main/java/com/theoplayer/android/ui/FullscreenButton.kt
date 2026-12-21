@@ -1,9 +1,6 @@
 package com.theoplayer.android.ui
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -27,13 +24,13 @@ fun FullscreenButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     enter: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Fullscreen,
+            imageVector = PlayerIcons.Fullscreen,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_fullscreen_enter),
         )
     },
     exit: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.FullscreenExit,
+            imageVector = PlayerIcons.FullscreenExit,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_fullscreen_exit),
         )
     },
@@ -66,13 +63,13 @@ fun FullscreenButton(
     contentPadding: PaddingValues = PaddingValues(0.dp),
     enter: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Fullscreen,
+            imageVector = PlayerIcons.Fullscreen,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_fullscreen_enter),
         )
     },
     exit: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.FullscreenExit,
+            imageVector = PlayerIcons.FullscreenExit,
             contentDescription = stringResource(CommonR.string.theoplayer_ui_btn_fullscreen_exit),
         )
     },

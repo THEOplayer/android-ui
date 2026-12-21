@@ -3,8 +3,6 @@ package com.theoplayer.android.ui.tv
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -15,6 +13,7 @@ import androidx.tv.material3.IconButton
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.PlayButtonState
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.common.R
 import com.theoplayer.android.ui.rememberPlayButtonState
 
@@ -52,7 +51,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Replay,
+            imageVector = PlayerIcons.Replay,
             modifier = iconModifier,
             contentDescription = stringResource(R.string.theoplayer_ui_btn_replay),
         )
@@ -105,7 +104,7 @@ fun PlayButton(
     },
     replay: @Composable () -> Unit = {
         Icon(
-            Icons.Rounded.Replay,
+            imageVector = PlayerIcons.Replay,
             modifier = iconModifier,
             contentDescription = stringResource(R.string.theoplayer_ui_btn_replay),
         )

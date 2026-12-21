@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +18,7 @@ import androidx.tv.material3.IconButton
 import androidx.tv.material3.Text
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.SeekButtonState
 import com.theoplayer.android.ui.common.R
 import com.theoplayer.android.ui.rememberSeekButtonState
@@ -54,7 +53,7 @@ fun SeekButton(
     ) {
         Box {
             Icon(
-                Icons.Rounded.Replay,
+                imageVector = PlayerIcons.Replay,
                 modifier =
                     Modifier.size(iconSize)
                         .scale(scaleX = if (seekOffset >= 0) -1f else 1f, scaleY = 1f),

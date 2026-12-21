@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -18,6 +16,7 @@ import androidx.tv.material3.ListItem
 import androidx.tv.material3.Text
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.VideoQualityState
 import com.theoplayer.android.ui.common.R as CommonR
 import com.theoplayer.android.ui.formatBandwidth
@@ -80,7 +79,12 @@ fun QualityList(
                 },
                 trailingContent =
                     if (isActive) {
-                        { Icon(Icons.Rounded.Check, contentDescription = null) }
+                        {
+                            Icon(
+                                imageVector = PlayerIcons.Check,
+                                contentDescription = null,
+                            )
+                        }
                     } else {
                         null
                     },
@@ -117,7 +121,12 @@ fun QualityList(
                 supportingContent = { Text(text = formatBandwidth(quality.bandwidth)) },
                 trailingContent =
                     if (isActive) {
-                        { Icon(Icons.Rounded.Check, contentDescription = null) }
+                        {
+                            Icon(
+                                imageVector = PlayerIcons.Check,
+                                contentDescription = null,
+                            )
+                        }
                     } else {
                         null
                     },

@@ -15,8 +15,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -110,7 +108,7 @@ private fun MenuScope.TextTrackStyleItem(
                 textAlign = TextAlign.Center,
             )
             Icon(
-                Icons.Rounded.ChevronRight,
+                imageVector = PlayerIcons.ChevronRight,
                 contentDescription = null,
             )
         }

@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -61,7 +59,7 @@ private fun ErrorDisplayContent(error: THEOplayerException, modifier: Modifier) 
     ) {
         Column {
             Icon(
-                Icons.Rounded.Error,
+                imageVector = PlayerIcons.Error,
                 modifier = Modifier.size(48.dp),
                 contentDescription = null,
             )

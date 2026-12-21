@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,6 +20,7 @@ import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.InternalUiApi
 import com.theoplayer.android.ui.LiveButtonState
 import com.theoplayer.android.ui.LocalTHEOplayerView
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.common.R
 import com.theoplayer.android.ui.rememberLiveButtonState
 import com.theoplayer.android.ui.theme.LocalPlayerColors
@@ -114,7 +113,7 @@ fun LiveButton(
 @Composable
 private fun RowScope.LiveButtonContent(color: Color) {
     Icon(
-        Icons.Rounded.Circle,
+        imageVector = PlayerIcons.Circle,
         modifier = Modifier.size(12.dp).align(Alignment.CenterVertically),
         tint = color,
         contentDescription = null,

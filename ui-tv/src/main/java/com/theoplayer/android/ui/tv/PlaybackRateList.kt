@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -19,6 +17,7 @@ import androidx.tv.material3.Text
 import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.PlaybackRateState
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.defaultPlaybackRates
 import com.theoplayer.android.ui.formatPlaybackRate
 import com.theoplayer.android.ui.rememberPlaybackRateState
@@ -86,7 +85,12 @@ fun PlaybackRateList(
                 headlineContent = { Text(text = formatPlaybackRate(playbackRate)) },
                 trailingContent =
                     if (isActive) {
-                        { Icon(Icons.Rounded.Check, contentDescription = null) }
+                        {
+                            Icon(
+                                imageVector = PlayerIcons.Check,
+                                contentDescription = null,
+                            )
+                        }
                     } else {
                         null
                     },

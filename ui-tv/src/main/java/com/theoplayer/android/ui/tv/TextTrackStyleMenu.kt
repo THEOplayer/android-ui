@@ -10,8 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -29,6 +27,7 @@ import com.theoplayer.android.ui.ExperimentalPlayerStateApi
 import com.theoplayer.android.ui.InternalUiApi
 import com.theoplayer.android.ui.LocalTHEOplayerView
 import com.theoplayer.android.ui.MenuScope
+import com.theoplayer.android.ui.PlayerIcons
 import com.theoplayer.android.ui.TextTrackStyleOption
 import com.theoplayer.android.ui.TextTrackStyleState
 import com.theoplayer.android.ui.common.R as CommonR
@@ -133,7 +132,12 @@ private fun <T> MenuScope.TextTrackStyleOptionMenu(
                     leadingContent = option.colorOf(value)?.let { color -> { ColorDot(color) } },
                     trailingContent =
                         if (isActive) {
-                            { Icon(Icons.Rounded.Check, contentDescription = null) }
+                            {
+                                Icon(
+                                    imageVector = PlayerIcons.Check,
+                                    contentDescription = null,
+                                )
+                            }
                         } else {
                             null
                         },
