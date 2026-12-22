@@ -138,15 +138,7 @@ private fun <T> MenuScope.TextTrackStyleOptionMenu(
             modifier = Modifier.selectableGroup().fadingEdges(listState),
             state = listState,
         ) {
-            items(
-                count = values.size,
-                key = { index ->
-                    when (val value = values[index]) {
-                        is Color -> value.value.toLong()
-                        else -> requireNotNull(value)
-                    }
-                },
-            ) { index ->
+            items(count = values.size) { index ->
                 val value = values[index]
                 ListItem(
                     headlineContent = { Text(text = option.formatValue(value)) },

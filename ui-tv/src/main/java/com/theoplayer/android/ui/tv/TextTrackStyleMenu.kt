@@ -119,15 +119,7 @@ private fun <T> MenuScope.TextTrackStyleOptionMenu(
             contentPadding = PaddingValues(vertical = menuItemFocusOverflowPadding),
             verticalArrangement = Arrangement.spacedBy(menuItemVerticalSpacing),
         ) {
-            items(
-                count = values.size,
-                key = { index ->
-                    when (val value = values[index]) {
-                        is Color -> value.value.toLong()
-                        else -> requireNotNull(value)
-                    }
-                },
-            ) { index ->
+            items(count = values.size) { index ->
                 val value = values[index]
                 val isActive = option.isSelected(state, value)
                 ListItem(

@@ -310,7 +310,7 @@ fun SelectStreamDialog(
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 LazyColumn {
-                    items(items = streams, key = { it.image }) {
+                    items(items = streams, key = { it.title }) {
                         ListItem(
                             headlineContent = { Text(text = it.title) },
                             leadingContent = {
