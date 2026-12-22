@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getBoundsInRoot
@@ -75,6 +76,25 @@ class MenuListTest {
         assertEquals(track, state?.activeSubtitleTrack)
         composeRule.onNode(hasText("English") and isSelectable()).assertIsSelected()
         composeRule.onNode(hasText("Off") and isSelectable()).assertIsNotSelected()
+    }
+
+    @Test
+    fun subtitleTrackListKeysOffSeparatelyFromTrackIds() {
+        val player = subtitlePlayer(mockSubtitleTrack(uid = 0))
+        composeRule.setContent {
+            SubtitleTrackList(
+                state = rememberSubtitleTrackState(player),
+                modifier = Modifier.testTag("subtitles"),
+            )
+        }
+
+        val indexForKey =
+            composeRule
+                .onNodeWithTag("subtitles")
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.IndexForKey]
+        assertEquals(0, indexForKey("off"))
+        assertEquals(1, indexForKey(0))
     }
 
     @Test

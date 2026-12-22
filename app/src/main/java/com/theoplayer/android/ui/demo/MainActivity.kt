@@ -310,7 +310,7 @@ fun SelectStreamDialog(
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 LazyColumn {
-                    items(items = streams) {
+                    items(items = streams, key = { it.title }) {
                         ListItem(
                             headlineContent = { Text(text = it.title) },
                             leadingContent = {
@@ -345,7 +345,7 @@ fun SelectThemeDialog(
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 LazyColumn {
-                    items(items = PlayerTheme.entries) {
+                    items(items = PlayerTheme.entries, key = { it.name }) {
                         ListItem(
                             headlineContent = { Text(text = it.title) },
                             leadingContent = {

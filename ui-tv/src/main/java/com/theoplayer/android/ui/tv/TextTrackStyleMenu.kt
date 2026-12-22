@@ -66,7 +66,7 @@ fun MenuScope.TextTrackStyleMenu(state: TextTrackStyleState) {
             contentPadding = PaddingValues(vertical = menuItemFocusOverflowPadding),
             verticalArrangement = Arrangement.spacedBy(menuItemVerticalSpacing),
         ) {
-            item {
+            item(key = "reset", contentType = "reset") {
                 ListItem(
                     selected = false,
                     onClick = { state.reset() },
@@ -83,6 +83,7 @@ fun MenuScope.TextTrackStyleMenu(state: TextTrackStyleState) {
             items(
                 items = textTrackStyleOptions.filter { it.isAvailable(state) },
                 key = { it.label },
+                contentType = { "category" },
             ) { option ->
                 MenuSubmenuItem(
                     onClick = {
