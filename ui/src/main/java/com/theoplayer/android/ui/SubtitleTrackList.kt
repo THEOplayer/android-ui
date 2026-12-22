@@ -67,7 +67,7 @@ fun SubtitleTrackList(
         modifier = modifier.selectableGroup().fadingEdges(listState),
         state = listState,
     ) {
-        item(key = null) {
+        item(key = "off") {
             ListItem(
                 headlineContent = {
                     Text(text = stringResource(CommonR.string.theoplayer_ui_subtitles_off))

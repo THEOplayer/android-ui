@@ -65,7 +65,7 @@ fun QualityList(
         contentPadding = PaddingValues(vertical = menuItemFocusOverflowPadding),
         verticalArrangement = Arrangement.spacedBy(menuItemVerticalSpacing),
     ) {
-        item(key = null) {
+        item(key = "auto", contentType = "auto") {
             val isActive = state.targetVideoQuality == null
             ListItem(
                 selected = isActive,
@@ -99,6 +99,7 @@ fun QualityList(
         items(
             count = state.videoQualities.size,
             key = { state.videoQualities[it].uid },
+            contentType = { "rendition" },
         ) { index ->
             val quality = state.videoQualities[index]
             val isActive = state.targetVideoQuality == quality

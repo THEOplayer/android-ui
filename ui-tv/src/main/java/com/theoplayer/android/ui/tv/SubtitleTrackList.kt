@@ -65,7 +65,7 @@ fun SubtitleTrackList(
         contentPadding = PaddingValues(vertical = menuItemFocusOverflowPadding),
         verticalArrangement = Arrangement.spacedBy(menuItemVerticalSpacing),
     ) {
-        item(key = null) {
+        item(key = "off") {
             val isActive = state.activeSubtitleTrack == null
             ListItem(
                 selected = isActive,

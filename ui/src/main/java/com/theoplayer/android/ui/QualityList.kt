@@ -66,7 +66,7 @@ fun QualityList(
         modifier = modifier.selectableGroup().fadingEdges(listState),
         state = listState,
     ) {
-        item(key = null) {
+        item(key = "auto", contentType = "auto") {
             ListItem(
                 headlineContent = {
                     Text(text = stringResource(CommonR.string.theoplayer_ui_quality_automatic))
@@ -92,6 +92,7 @@ fun QualityList(
         items(
             count = state.videoQualities.size,
             key = { state.videoQualities[it].uid },
+            contentType = { "rendition" },
         ) {
             val quality = state.videoQualities[it]
             ListItem(
