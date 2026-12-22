@@ -2,11 +2,14 @@ package com.theoplayer.android.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.geometry.Rect
 import com.theoplayer.android.api.player.Player
 import com.theoplayer.android.api.player.track.texttrack.TextTrackStyle
@@ -43,16 +46,22 @@ internal class ChromeBounds {
 }
 
 /**
- * Moves the player's text tracks out of the way of the given [chromeMargins].
+ * Moves the player's text tracks out of the way of the visible chrome.
  *
  * The margins are restored when the effect leaves the composition.
  */
 @Composable
-internal fun TextTrackMarginsEffect(player: Player?, chromeMargins: ChromeMargins) {
+internal fun TextTrackMarginsEffect(
+    player: Player?,
+    chromeBounds: ChromeBounds,
+    chromeVisible: Boolean,
+) {
     val updater = remember(player) { TextTrackMarginsUpdater() }
-    DisposableEffect(player, chromeMargins) {
-        player?.textTrackStyle?.let { updater.update(it, chromeMargins) }
-        onDispose {}
+    val visible by rememberUpdatedState(chromeVisible)
+    LaunchedEffect(player, chromeBounds) {
+        if (player == null) return@LaunchedEffect
+        snapshotFlow { if (visible) chromeBounds.margins else ChromeMargins() }
+            .collect { margins -> player.textTrackStyle?.let { updater.update(it, margins) } }
     }
     DisposableEffect(player) {
         onDispose { player?.textTrackStyle?.let { updater.update(it, ChromeMargins()) } }
