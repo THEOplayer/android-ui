@@ -16,6 +16,7 @@
 * 💅 `LiveButton` on mobile and Android TV no longer tracks playback position for on-demand video. ([#158](https://github.com/THEOplayer/android-ui/pull/158))
 * 💅 Player icons now use Material Symbols, so they look slightly different. The `material-icons-extended` dependency is removed; use the new `PlayerIcons` for the player's own icons, or declare `material-icons-extended` yourself if you use `Icons.*`. ([#159](https://github.com/THEOplayer/android-ui/pull/159))
 * 💅 Menu lists now use stable item keys. ([#162](https://github.com/THEOplayer/android-ui/pull/162))
+* 💅 Caption margins now follow the player controls without recomposing the controller. ([#163](https://github.com/THEOplayer/android-ui/pull/163))
 
 ## [1.15.1] (2026-10-29)
 
