@@ -79,7 +79,8 @@ fun UIControllerCore(
     val chromeVisible = uiState.value == UIState.Controls && controls.visible.value
     TextTrackMarginsEffect(
         player = nativePlayer.takeUnless { theoplayerView?.isInEditMode == true },
-        chromeMargins = if (chromeVisible) chromeBounds.margins else ChromeMargins(),
+        chromeBounds = chromeBounds,
+        chromeVisible = chromeVisible,
     )
 
     BackHandler(enabled = scope.currentMenu != null) { scope.closeCurrentMenu() }
